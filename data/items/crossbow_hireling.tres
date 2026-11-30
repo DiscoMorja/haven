@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3]
+
+[ext_resource type="Script" path="res://core/data/item_def.gd" id="1_item"]
+[ext_resource type="Script" path="res://core/data/effect_def.gd" id="2_effect"]
+
+[sub_resource type="Resource" id="Effect_1"]
+script = ExtResource("2_effect")
+kind = 0
+amount = 9
+
+[resource]
+script = ExtResource("1_item")
+id = &"crossbow_hireling"
+display_name = "Crossbow Hireling"
+size = 3
+archetype = &"neutral"
+effects = Array[ExtResource("2_effect")]([SubResource("Effect_1")])
+flags = PackedStringArray("hireling")

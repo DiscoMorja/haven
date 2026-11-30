@@ -95,6 +95,7 @@ Shield-and-heal against shield-and-heal never ends.
 **C2. The loop could still read as Bazaar.** *Risk.*
 A row of sized items is exactly what Bazaar players will pattern-match.
 **Fix:** present it as a ring with a single cursor and sequential actions. Interference (Stun, Seal, Haste) works on the *cursor*, which parallel timers can't express. That needs to be obvious in the first fight.
+**Update, Dec 1:** the ring was dropped (D17). Items are now squares sized by slot count, in a row that loops. The square shapes, the cursor, the charge pips and one action per beat now have to carry this difference on their own.
 
 **C3. The world boss needs its own fight mode.** *Gap.*
 "Damage adds up across all players" can't happen in a to-the-death fight.

@@ -1,6 +1,6 @@
 # Guild Autobattler — Concept GDD
 
-Nov 30, 2026 · @Daniel · **Rev 2**: refined after [the review](gdd-review.md). Changes tagged **D1–D16** are proposals, tracked in the [decision log](#decision-log).
+Nov 30, 2026 · @Daniel · **Rev 2**: refined after [the review](gdd-review.md). Changes tagged **D1–D17** are tracked in the [decision log](#decision-log).
 
 ## Overview
 
@@ -141,14 +141,14 @@ The recruit alone, with gear. **Hirelings are gear:** a hireling is an item that
 
 **The action loop** *(D2, a hypothesis that the slice validates)*
 
-- Your gear sits in a ring: **the loop**. Items are 1–3 slots wide. The ring's capacity grows each round.
+- Your gear sits in a row that repeats: **the loop**. Items take 1–3 slots, and each one is drawn as a square that grows with its slot count *(D17)*. The loop's capacity grows each round.
 - Each **beat**, both fighters' cursors advance one slot at the same time. An item acts when the cursor reaches its last slot.
 - Effects on the same beat resolve at the same time, in fixed phases: shields and heals, then damage, then status ticks. Neither side ever acts first.
 - A **lap** is as long as the items in it (minimum 4 beats). Every item acts once per lap, so **adding an item slows everything else**. The loop plays like a deck in fixed order, where quality and sequence beat quantity. The Shape keywords fall out of this: Lean loops are fast, Heavy ones are varied.
 - **Order matters.** Some items buff the next item, and the first lap decides Tempo.
 - **Interference** is how fights turn. *Stun:* the opponent's cursor loses a beat. *Seal:* the opponent's next item fizzles. *Haste:* your cursor skips ahead.
 - **Fatigue:** from beat 30, both fighters take rising damage every beat. A double knockout is a draw: no strike, no stars.
-- **Presentation:** a ring with one cursor, one action per side per beat. About 0.5 s per beat at 1×, so a fight takes 15–25 s. 2×, 4× and skip are available.
+- **Presentation** *(D17)*: two rows of item squares facing each other. Each row reads left to right and wraps back to its start. Square sides grow 1 : 1.5 : 2 from 1 to 3 slots. The current item is outlined, pips inside each square show its charge, and an item lunges at the opponent when it acts. One action per side per beat, at about 0.5 s per beat at 1×, so a fight takes 15–25 s. 2×, 4× and skip are available.
 
 The fallback is **rank formation** (position decides who hits whom). It needs a squad and more art, so it's only used if the loop fails the slice's readability test.
 
@@ -159,6 +159,7 @@ The fallback is **rank formation** (position decides who hits whom). It needs a 
 
 ## Items
 
+- Items are drawn as **squares** whose side grows with size, in the game and on paper *(D17)*.
 - Each item has a **size** (1–3 slots), **tags** (archetype and effect), a **tier** (Bronze → Silver → Gold → Diamond), an optional **enchantment**, and **flags** (Relic, Hireling).
 - Tiers rise during a run, by upgrading at vendors or combining duplicates (the slice picks one). Enchantments come from events.
 - **Run state travels with the item.** When you sell a Gold, Keen-enchanted Ember Ward, that's what your shop lists.
@@ -321,7 +322,7 @@ The biggest open decision was who goes on a contract. It's now proposed as one r
 
 - **"Guild" sounds social.** Most players expect a guild to be a group of friends. Rename it (company, house), or make co-owned guilds a feature.
 - **Generic fantasy.** The setting won't set the game apart, so the systems and the art direction have to.
-- **Reads as Bazaar.** A row of sized items is what players will assume. The ring and its one-action-per-beat sequencing must make the difference obvious in the first fight.
+- **Reads as Bazaar.** A row of sized items is what players will assume. Square items instead of wide cards, one action per beat, the visible cursor and the charge pips must make the difference obvious in the first fight.
 - **Long rounds.** Seven steps per round could drag. There's a pacing budget now. Measure it.
 - **Small player base.** The pool can go stale, which needs seeding. On the upside, seeing the same names again strengthens rivalries. The ecology needs scale to mean anything.
 - **Opaque reputation.** Players may not understand why their reputation moved. Dispatches need to say why.
@@ -330,12 +331,12 @@ The biggest open decision was who goes on a contract. It's now proposed as one r
 
 ### Decision log
 
-All are *Proposed* by the review. Mark them Accepted or Rejected as you decide.
+D1–D16 were *Proposed* by the review. Mark them Accepted or Rejected as you decide.
 
 | ID | Decision | Status |
 | --- | --- | --- |
 | D1 | One recruit with gear goes on a contract. Hirelings are loop items. | Proposed |
-| D2 | Action loop combat (ring, cursor, one action per beat, fatigue). Rank formation is the fallback. Validated in the slice. | Proposed |
+| D2 | Action loop combat (cursor, one action per beat, fatigue). Rank formation is the fallback. Validated in the slice. | Proposed |
 | D3 | Up to 6–8 contracts, 3 strikes, stars by tier. Every recruit graduates, with Notoriety from stars. | Proposed |
 | D4 | Round: contract → vendor → NPC fight → guild shop → event (every other round) → prep → PvP. Sell at every merchant. 20–30 min run budget. | Proposed |
 | D5 | NPC fight: visible board, can't end the run, reward scales. | Proposed |
@@ -350,6 +351,7 @@ All are *Proposed* by the review. Mark them Accepted or Rejected as you decide.
 | D14 | Counter-pressure pays in-run: bounty gold and items, vendors stock counters. | Proposed |
 | D15 | Integer-only, pure GDScript sim shared by client, server and bots. Commit-then-reveal for PvP. | Proposed |
 | D16 | Word-list names for guilds, shops and members. No free text at launch. | Proposed |
+| D17 | Items are presented as squares sized by slot count (sides 1 : 1.5 : 2), in a row that loops. No ring. | Accepted (Dec 1) |
 
 ### Open questions
 

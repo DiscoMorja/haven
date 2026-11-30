@@ -19,7 +19,7 @@ Each one is tested in the playtests in M5. Logs are local JSONL telemetry plus a
 | # | Hypothesis | Pass bar | If it fails |
 | --- | --- | --- | --- |
 | H1 | **Combat is readable.** Players can say why they lost. | ≥ 70% of testers name the main cause of a loss, matching an answer key generated from the event log | Iterate the breakdown screen once. If it still fails, test rank formation (D2 fallback) |
-| H2 | **It doesn't play like Bazaar.** | ≥ 60% of testers who know Bazaar or Backpack Battles call it different unprompted, and mention order or sequence as a decision | Push the ring presentation and cursor interference harder |
+| H2 | **It doesn't play like Bazaar.** | ≥ 60% of testers who know Bazaar or Backpack Battles call it different unprompted, and mention order or sequence as a decision | Push the cursor, charge pips and interference (Stun, Seal, Haste) harder |
 | H3 | **Scouting is a decision.** Keywords change what players do. | Keyword-informed prep (a reorder or targeted buy after seeing keywords) in ≥ 50% of PvP rounds. Survey: "my losses were avoidable" ≥ 3.5/5 and "losses felt random" ≤ 2/5 | Revisit keyword clarity, the prep levers (D9) and the risk-tier rewards |
 | H4 | **Ghosts create attachment.** | After the time skip, ≥ 60% open a member or read dispatches unprompted. ≥ 70% want another run | Pillar 1 isn't the hook. Rethink before investing in a backend |
 | H5 | **Guild shops have a reason to exist.** | ≥ 30% of purchases come from guild shops, and testers can say why they picked a shop | Rethink what player-sold items offer (D12) |
@@ -129,7 +129,7 @@ Weeks are cumulative. Art (M4) runs in parallel with M2 and M3.
 
 - The sim: loop stepping, the 7 status effects, fatigue, `FightLog`.
 - Determinism test (hash 10,000 fights) and a performance benchmark.
-- **Greybox combat view:** two rings with cursors, HP and shield bars, number popups, 1×/2×/4×/skip.
+- **Greybox combat view:** two rows of item squares sized by slot count, with a cursor and charge pips, HP and shield bars, number popups, 1×/2×/4×/skip.
 - **Breakdown v0:** damage by source, a disable timeline, "the turning beat".
 - A headless bot-vs-bot harness that prints win-rate matrices for the 12 items.
 - **Gate G1:** T1 passes, and 5 people watch 10 greybox fights each and can explain the outcome (an early H1 check).
@@ -200,10 +200,10 @@ The game logs locally to `user://telemetry/*.jsonl`, with a facilitator button t
 
 ## Week 1 checklist
 
-- [ ] Print about 20 item cards and run the paper prototype of the loop against rank formation (G0).
-- [ ] Set up folders and conventions, and fix the project settings listed under Architecture.
-- [ ] Add `ItemDef` and 12 items as `.tres` resources.
-- [ ] Sim v0: loop stepping, damage, shield, burn, fatigue, `FightLog`.
-- [ ] Determinism and performance tests, runnable headless.
-- [ ] GitHub Actions: run headless tests on push.
-- [ ] Start a greybox combat view: two rings, cursors, HP bars.
+- [ ] Run the paper prototype of the loop against rank formation (G0). The kit is ready: [rules](paper-prototype/README.md) and [printable cards](paper-prototype/cards.html). This needs 3–4 people.
+- [x] Set up folders and conventions ([conventions.md](conventions.md)), and fix the project settings listed under Architecture. The export strip was already handled by the Godot AI plugin.
+- [x] Add `ItemDef` and 14 items as `.tres` resources (12 planned, plus a hireling and Swift Boots so every effect appears).
+- [x] Sim v0: the full v0 rule set (all 7 statuses, Empower, fatigue) and `FightLog`. Rules: [combat-rules.md](combat-rules.md).
+- [x] Determinism and performance tests, runnable headless and from the editor. Median 0.17 ms per fight without the log, 0.35 ms with it.
+- [x] GitHub Actions workflow that runs the headless tests on push. It passed a local fresh-checkout run; its first GitHub run happens on the next push.
+- [x] Greybox combat view: two facing rows of item squares (sized by slots) with a cursor, charge pips and an act lunge, plus HP bars, popups, beat log, damage summary and 1×/2×/4×/skip. A ring layout was tried first and replaced (D17).
